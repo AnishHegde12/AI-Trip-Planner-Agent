@@ -6,7 +6,7 @@ Built using Cohere, LangGraph, LangChain, FastAPI, and Model Context Protocol (M
 
 Instead of switching between multiple travel websites and tools, users can simply describe their trip requirements in natural language and let TripNova AI handle the planning process.
 
-# 🌟 Why TripNova AI?
+🌟 Why TripNova AI?
 
 Planning a trip involves researching flights, comparing accommodation options, checking weather conditions, and organizing daily activities. Managing all these tasks separately can be time-consuming.
 
@@ -14,17 +14,17 @@ TripNova AI brings everything together in one intelligent platform.
 
 It uses a multi-agent architecture where each AI agent is responsible for a specific travel-related task. These agents collaborate through a coordinated LangGraph workflow to generate a comprehensive and practical trip plan.
 
-# ✨ Key Features
-- ✈️ Flight Research: Retrieve flight information and suggestions using OAG Data.
-- 🏨 Hotel Discovery: Find accommodation options through Tavily-powered web research.
-- 🌤️ Weather Updates: Retrieve destination weather information using a custom MCP server.
-- 🧠 Multi-Agent Architecture: Coordinate specialized AI agents using LangGraph.
-- 🔌 MCP Integration: Connect AI agents with external tools and services through Model Context Protocol.
-- 🗓️ Smart Itinerary Generation: Generate structured, day-by-day trip plans based on user preferences.
-- 💬 Natural Language Interaction: Describe trip requirements conversationally.
-- 🌐 Web Interface: Interact with the application through a simple and intuitive frontend.
-- 💾 Conversation Persistence: Store conversation state using PostgreSQL.
-# 🛠️ Tech Stack
+✨ Key Features
+✈️ Flight Research: Retrieve flight information and suggestions using OAG Data.
+🏨 Hotel Discovery: Find accommodation options through Tavily-powered web research.
+🌤️ Weather Updates: Retrieve destination weather information using a custom MCP server.
+🧠 Multi-Agent Architecture: Coordinate specialized AI agents using LangGraph.
+🔌 MCP Integration: Connect AI agents with external tools and services through Model Context Protocol.
+🗓️ Smart Itinerary Generation: Generate structured, day-by-day trip plans based on user preferences.
+💬 Natural Language Interaction: Describe trip requirements conversationally.
+🌐 Web Interface: Interact with the application through a simple and intuitive frontend.
+💾 Conversation Persistence: Store conversation state using PostgreSQL.
+🛠️ Tech Stack
 Technology	Purpose
 Python 3.10+	Core programming language
 FastAPI	Backend API framework
