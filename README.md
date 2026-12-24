@@ -1,4 +1,4 @@
-✈️ TripMate AI — Multi-Agent Trip Planner with MCP
+# ✈️ TripMate AI — Multi-Agent Trip Planner with MCP
 
 TripMate AI is an open-source, AI-powered trip planning application that transforms natural-language travel requests into personalized and structured trip plans.
 
