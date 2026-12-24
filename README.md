@@ -1,4 +1,4 @@
-# ✈️ TripNova AI — Multi-Agent Trip Planner with MCP
+✈️ TripNova AI — Multi-Agent Trip Planner with MCP
 
 TripNova AI is an open-source, AI-powered trip planning application that transforms natural-language travel requests into personalized and structured trip plans.
 
@@ -43,19 +43,29 @@ OpenWeather	Weather information
 TripNova AI follows a multi-agent workflow in which each specialized agent handles a particular aspect of trip planning.
 
 Specialized AI Agents
+
 1. Flight Research Agent
+
 Retrieves flight-related information using OAG Data.
 Provides flight suggestions based on the travel request.
+
 2. Hotel Research Agent
+
 Uses Tavily search to discover accommodation options.
 Collects relevant hotel information for the destination.
+
 3. Weather Agent
+
 Retrieves destination weather information.
 Uses a custom MCP server connected to OpenWeather.
+
 4. Itinerary Planning Agent
+
 Combines the collected travel information.
 Generates a structured day-by-day itinerary.
+
 5. Final Response Agent
+
 Organizes the results from the different agents.
 Produces a clear and comprehensive trip plan for the user.
 Workflow Overview
@@ -103,7 +113,7 @@ Uses OAG Data to retrieve flight-related information.
 Integrates OAG aviation data into the flight research workflow.
 Provides access to relevant flight information through available OAG API services.
 
-Developer Documentation: https://developers.oag.com/
+Developer Documentation: OAG Developer Portal
 
 3. Custom Weather MCP Server
 Implemented using custom_weather_mcp_server.py.
