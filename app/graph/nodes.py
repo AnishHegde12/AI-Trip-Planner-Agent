@@ -55,7 +55,11 @@ User Request: {state['user_query']}
 Flights: {state['flight_results']}
 Hotels: {state['hotel_results']}
 Itinerary: {state['itinerary']}
-format the final answer beautifully using these sections:
+Start the response with a single `# ` markdown headline tailored to the user's request, in the style of:
+# <Destination> Trip Planning: A <N>-Day Adventure from <Origin>
+(For example: `# Japan Trip Planning: A 7-Day Adventure from India`. Adapt naturally if days or origin are not specified.)
+
+Then format the final answer beautifully using these sections:
 1. Trip Summary
 2. Flight Information
 3. Hotel Suggestions

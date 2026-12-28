@@ -129,14 +129,14 @@ def country_name_to_code(text:str):
         return COUNTRY_ALIASES[text]
     try:
         country = pycountry.countries.lookup(text)
-        return country.aplha_2
+        return country.alpha_2
     except LookupError:
         pass
 
     for country in pycountry.countries:
         country_name = country.name.lower()
         if country_name in text:
-            return country_name.alpha_2
+            return country.alpha_2
     for alias, code in COUNTRY_ALIASES.items():
         if alias in text:
             return code

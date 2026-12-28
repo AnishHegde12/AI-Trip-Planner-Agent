@@ -1,7 +1,10 @@
 import uuid
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from langchain_core.messages import HumanMessage
 from langgraph.graph import END, START, StateGraph
-from app.db import checkpointer
+from db import checkpointer
 from app.graph.nodes import final_agent, flight_agent, hotel_agent, itinerary_agent
 from app.graph.state import TripState
 
