@@ -10,6 +10,9 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from app.graph.workflow import run_trip_agent
+import nest_asyncio
+nest_asyncio.apply()
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

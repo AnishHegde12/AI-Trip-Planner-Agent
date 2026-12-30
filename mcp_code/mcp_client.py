@@ -1,3 +1,4 @@
+import json
 import os
 import asyncio
 import certifi
@@ -37,4 +38,14 @@ async def get_tavily_search_tool():
     tavily_search_tool = next(
         tool for tool in tools if tool.name=='tavily_search'
     )
-    return tavily_search_tool
+from rich import print
+async def tavily_mcp_search(query:str):
+    await get_tavily_search_tool()
+    result = await tavily_search_tool.ainvoke(
+        {
+            "query":query
+        }
+    )
+    data = json.loads(result[0]["text"])
+    print(data["results"])
+    return data

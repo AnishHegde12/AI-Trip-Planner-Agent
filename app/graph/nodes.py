@@ -2,9 +2,9 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from app.config import llm
 from app.graph.state import TripState
 from app.tools.flight_tool import search_flights
-from app.tools.tavily_tool import tavliy_search
-
-
+# from app.tools.tavily_tool import tavily_search
+from mcp_code.mcp_client import tavily_mcp_search
+import asyncio
 def flight_agent(state: TripState):
     query = state["user_query"]
     flight_data = search_flights(query)
@@ -19,7 +19,7 @@ def flight_agent(state: TripState):
 
 def hotel_agent(state: TripState):
     query = f"Best Hotels for {state['user_query']}"
-    hotel_data = tavliy_search(query)
+    hotel_data = asyncio.run(tavily_mcp_search(query))
     return {
         "hotel_results": hotel_data,
         "messages": [

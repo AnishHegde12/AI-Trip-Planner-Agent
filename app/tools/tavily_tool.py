@@ -5,7 +5,7 @@ load_dotenv()
 
 client = TavilyClient(api_key= os.getenv("TAVILY_API_KEY"))
 
-def tavliy_search(query: str):
+def tavily_search(query: str):
     """
     Search for a query using Tavily API.
     """

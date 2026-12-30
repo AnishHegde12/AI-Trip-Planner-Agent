@@ -3,7 +3,7 @@ import psycopg
 from psycopg.rows import dict_row
 from langgraph.checkpoint.postgres import PostgresSaver
 
-import config
+import app.config
 
 
 def get_db_url():
