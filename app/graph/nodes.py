@@ -1,21 +1,64 @@
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from app.config import llm
 from app.graph.state import TripState
-from app.tools.flight_tool import search_flights
+# from app.tools.flight_tool import search_flights
 # from app.tools.tavily_tool import tavily_search
-from mcp_code.mcp_client import tavily_mcp_search
+from mcp_code.mcp_client import tavily_mcp_search,aviation_mcp_call 
 import asyncio
+from app.config import llm
+# def flight_agent(state: TripState):
+#     query = state["user_query"]
+#     flight_data = aviation_mcp_call(query)
+#     return {
+#         "flight_results": flight_data,
+#         "messages": [
+#             AIMessage(content="Flight results fetched")
+#         ],
+#         "llm_calls": state.get("llm_calls", 0) + 1,
+#     }
+
 def flight_agent(state: TripState):
-    query = state["user_query"]
-    flight_data = search_flights(query)
+    prompt = """"
+    You are a travel flight expert. 
+    User query: {query}
+    Airport Information: {airport_data}
+    Airline Information: {airline_data}
+    Generate:
+    1. Likely departure airport
+    2. Likely arrival airport
+    3. Airlines serving this route
+    4. Typical flight duration
+    5. Estimated airfare range
+    6. Peak season pricing warning
+    7. Booking service
+
+    Return concise travel guidance.
+    """
+    query = state['user_query']
+    try:
+        airports  = asyncio.run(aviation_mcp_call("list_airports"))
+        airlines = asyncio.run(aviation_mcp_call("list_airlines"))
+        final_prompt = prompt.format(
+            query = query,
+            airport_data = str(airports)[:3000],
+            airline_data = str(airlines)[:3000]
+        )
+        response = llm.invoke(
+            [
+                SystemMessage(content="You are an expert flight planner."),
+                HumanMessage(content= final_prompt)
+            ]
+        )
+        flight_data = response.content
+    except Exception as e:
+        flight_data= f"Flight Information unavailable: {str(e)}"
     return {
         "flight_results": flight_data,
-        "messages": [
-            AIMessage(content="Flight results fetched")
-        ],
-        "llm_calls": state.get("llm_calls", 0) + 1,
+        "llm_calls": state.get('llm_calls',0)+1,
+        "messages":[
+        AIMessage(content="Flight recommendation generated.")
+        ]
     }
-
 
 def hotel_agent(state: TripState):
     query = f"Best Hotels for {state['user_query']}"
