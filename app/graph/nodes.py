@@ -1,21 +1,17 @@
+import asyncio
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from app.config import llm
 from app.graph.state import TripState
 # from app.tools.flight_tool import search_flights
 # from app.tools.tavily_tool import tavily_search
-from mcp_code.mcp_client import tavily_mcp_search,aviation_mcp_call 
-import asyncio
-from app.config import llm
-# def flight_agent(state: TripState):
-#     query = state["user_query"]
-#     flight_data = aviation_mcp_call(query)
-#     return {
-#         "flight_results": flight_data,
-#         "messages": [
-#             AIMessage(content="Flight results fetched")
-#         ],
-#         "llm_calls": state.get("llm_calls", 0) + 1,
-#     }
+from mcp_code.mcp_client import tavily_mcp_search,aviation_mcp_call, extract_destination, weather_mcp_search, forecast_mcp_search
 
 def flight_agent(state: TripState):
     prompt = """"
@@ -90,6 +86,20 @@ Make the itinerary practical, budget aware and easy to follow.
         "llm_calls": state.get("llm_calls", 0) + 1,
     }
 
+def weather_agent(state: TripState):
+    city = extract_destination(state['user_query'])
+    weather_data = asyncio.run(weather_mcp_search(city))
+    forecast_data = asyncio.run(forecast_mcp_search(city))
+    return {
+        "weather_results":f"""
+    Current weather: {weather_data}
+    Forecast: {forecast_data}
+    """,
+    "messages": [
+        AIMessage(content = "Weather information fetched")
+    ],
+    "llm_calls": state.get("llm_calls", 0) + 1,
+    }
 
 def final_agent(state: TripState):
     final_prompt = f"""
@@ -97,6 +107,7 @@ Generate the final travel response for the user.
 User Request: {state['user_query']}
 Flights: {state['flight_results']}
 Hotels: {state['hotel_results']}
+Weather: {state['weather_results']}
 Itinerary: {state['itinerary']}
 Start the response with a single `# ` markdown headline tailored to the user's request, in the style of:
 # <Destination> Trip Planning: A <N>-Day Adventure from <Origin>
@@ -106,13 +117,15 @@ Then format the final answer beautifully using these sections:
 1. Trip Summary
 2. Flight Information
 3. Hotel Suggestions
-4. Day-by-Day Itinerary
-5. Estimated Budget
-6. Final Recommendation
+4. Weather Information
+5. Day-by-Day Itinerary
+6. Estimated Budget
+7. Final Recommendation
 
 Important:
 - Be clear and practical
-- Mention that live flight api may not provide ticket prices if pricing is unavailable
+- Mention that live flight api may not provide ticket prices if pricing is unavailable.
+- Include weather based travel advice.
 - Keep the response useful for real travel planning.
 """
     response = llm.invoke([
@@ -123,3 +136,4 @@ Important:
         "messages": [response],
         "llm_calls": state.get("llm_calls", 0) + 1,
     }
+
