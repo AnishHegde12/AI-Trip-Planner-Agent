@@ -9,8 +9,6 @@ if PROJECT_ROOT not in sys.path:
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from app.config import llm
 from app.graph.state import TripState
-# from app.tools.flight_tool import search_flights
-# from app.tools.tavily_tool import tavily_search
 from mcp_code.mcp_client import tavily_mcp_search,aviation_mcp_call, extract_destination, weather_mcp_search, forecast_mcp_search
 
 def flight_agent(state: TripState):
